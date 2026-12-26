@@ -20,7 +20,7 @@ if "result" in st.session_state:
     notes,speed,program,scale=st.session_state["result"]
     a,b,c=st.columns(3)
     a.metric("Notes",len(notes)); b.metric("Tempo",f"{speed} BPM"); c.metric("Scale",scale)
-    st.line_chart([n.pitch for n in notes], x_label="Note index", y_label="MIDI pitch")
+    st.line_chart({"MIDI pitch":[n.pitch for n in notes]})
     wav=preview_wav(notes,speed)
     st.audio(wav,format="audio/wav")
     st.caption("Oscillator preview; the MIDI uses the chosen instrument when played in a DAW.")
